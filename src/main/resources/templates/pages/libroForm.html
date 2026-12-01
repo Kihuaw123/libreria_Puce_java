@@ -1,145 +1,117 @@
-
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
-    <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css"
-          rel="stylesheet" />
-
-    <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"
-            defer></script>
-
-    <title>Registrar Libro - Librería PUCE</title>
+    <title>Registro Libros</title>
 </head>
 
-<body style="background-color: #E8EEF5;" class="flex flex-col min-h-screen">
+<body class="bg-slate-50">
 
-<!-- Menú -->
-<div th:replace="fragments/nav :: navbar"></div>
+<div th:replace="~{fragments/nav :: navbar}"></div>
 
-<main class="flex-grow container mx-auto px-4 py-12">
+<main class="container px-6 py-16 mx-auto lg:py-24">
 
-    <!-- Encabezado -->
-    <div class="max-w-4xl mx-auto mb-8">
+    <section class="max-w-4xl p-8 mx-auto bg-white rounded-2xl shadow-xl border border-slate-100">
 
-        <p class="text-sm font-semibold text-blue-700 uppercase tracking-wide">
-            Catálogo de libros
-        </p>
+        <h2 class="text-3xl font-extrabold text-blue-950 mb-6">
+            Registra un libro
+        </h2>
 
-        <h1 class="text-3xl font-bold text-[#26384D] mt-2">
-            Registrar nuevo libro
-        </h1>
+        <form th:action="@{/libros/registrarLibro}"
+              th:object="${libro}"
+              method="post">
 
-        <p class="text-gray-600 mt-2">
-            Completa los siguientes campos para agregar un libro al catálogo.
-        </p>
+            <input type="hidden" th:field="*{id}">
 
-    </div>
+            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
 
-    <!-- Formulario -->
-    <section class="max-w-4xl mx-auto bg-[#F8FAFC] border border-gray-200 rounded-lg shadow-sm">
+                <!-- Título -->
+                <div>
+                    <label class="text-sm font-semibold text-slate-700" for="titulo">
+                        Título
+                    </label>
 
-        <div class="p-6 sm:p-8">
+                    <input th:field="*{titulo}"
+                           type="text"
+                           id="titulo"
+                           class="block w-full px-4 py-3 mt-2 text-slate-700 bg-slate-50 border border-slate-200 rounded-lg focus:border-cyan-400 focus:ring-cyan-300 focus:ring-opacity-40 focus:outline-none focus:ring transition-colors"
+                           placeholder="Ej. El Señor de los Anillos">
 
-            <h2 class="text-lg font-semibold text-[#26384D] border-b border-gray-200 pb-4">
-                Información del libro
-            </h2>
-
-            <form th:action="@{/libros/guardar}"
-                  th:object="${libro}"
-                  method="post"
-                  class="mt-6">
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-
-                    <!-- Título -->
-                    <div>
-                        <label for="titulo"
-                               class="block mb-2 text-sm font-medium text-gray-700">
-                            Título del libro
-                        </label>
-
-                        <input id="titulo"
-                               type="text"
-                               th:field="*{titulo}"
-                               class="w-full px-4 py-2.5 text-sm text-gray-800 bg-white border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-200 focus:border-blue-500 outline-none"
-                               placeholder="Ej. Cien años de soledad"
-                               required>
-                    </div>
-
-                    <!-- Género -->
-                    <div>
-                        <label for="genero"
-                               class="block mb-2 text-sm font-medium text-gray-700">
-                            Género literario
-                        </label>
-
-                        <input id="genero"
-                               type="text"
-                               th:field="*{genero}"
-                               class="w-full px-4 py-2.5 text-sm text-gray-800 bg-white border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-200 focus:border-blue-500 outline-none"
-                               placeholder="Ej. Novela / Ficción"
-                               required>
-                    </div>
-
-                    <!-- Editorial -->
-                    <div>
-                        <label for="editorial"
-                               class="block mb-2 text-sm font-medium text-gray-700">
-                            Editorial
-                        </label>
-
-                        <input id="editorial"
-                               type="text"
-                               th:field="*{editorial}"
-                               class="w-full px-4 py-2.5 text-sm text-gray-800 bg-white border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-200 focus:border-blue-500 outline-none"
-                               placeholder="Ej. Planeta"
-                               required>
-                    </div>
-
-                    <!-- Número de páginas -->
-                    <div>
-                        <label for="numeroPaginas"
-                               class="block mb-2 text-sm font-medium text-gray-700">
-                            Número de páginas
-                        </label>
-
-                        <input id="numeroPaginas"
-                               type="number"
-                               th:field="*{numeroPaginas}"
-                               class="w-full px-4 py-2.5 text-sm text-gray-800 bg-white border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-200 focus:border-blue-500 outline-none"
-                               placeholder="Ej. 350"
-                               min="1"
-                               required>
-                    </div>
-
+                    <p th:if="${#fields.hasErrors('titulo')}"
+                       th:errors="*{titulo}"
+                       class="mt-1.5 text-sm font-medium text-red-600"></p>
                 </div>
 
-                <!-- Botones -->
-                <div class="flex justify-end gap-3 mt-8 pt-6 border-t border-gray-200">
+                <!-- Editorial -->
+                <div>
+                    <label class="text-sm font-semibold text-slate-700" for="editorial">
+                        Editorial
+                    </label>
 
-                    <a th:href="@{/}"
-                       class="px-5 py-2.5 text-sm font-medium text-gray-700 bg-gray-200 rounded-md hover:bg-gray-300 transition-colors">
-                        Cancelar
-                    </a>
+                    <input th:field="*{editorial}"
+                           type="text"
+                           id="editorial"
+                           class="block w-full px-4 py-3 mt-2 text-slate-700 bg-slate-50 border border-slate-200 rounded-lg focus:border-cyan-400 focus:ring-cyan-300 focus:ring-opacity-40 focus:outline-none focus:ring transition-colors"
+                           placeholder="Ej. Minotauro">
 
-                    <button type="submit"
-                            class="px-6 py-2.5 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 transition-colors">
-                        Guardar libro
-                    </button>
-
+                    <p th:if="${#fields.hasErrors('editorial')}"
+                       th:errors="*{editorial}"
+                       class="mt-1.5 text-sm font-medium text-red-600"></p>
                 </div>
 
-            </form>
-        </div>
+                <!-- Género -->
+                <div>
+                    <label class="text-sm font-semibold text-slate-700" for="genero">
+                        Género
+                    </label>
+
+                    <input th:field="*{genero}"
+                           type="text"
+                           id="genero"
+                           class="block w-full px-4 py-3 mt-2 text-slate-700 bg-slate-50 border border-slate-200 rounded-lg focus:border-cyan-400 focus:ring-cyan-300 focus:ring-opacity-40 focus:outline-none focus:ring transition-colors"
+                           placeholder="Ej. Fantasía">
+
+                    <p th:if="${#fields.hasErrors('genero')}"
+                       th:errors="*{genero}"
+                       class="mt-1.5 text-sm font-medium text-red-600"></p>
+                </div>
+
+                <!-- Número de páginas -->
+                <div>
+                    <label class="text-sm font-semibold text-slate-700" for="numeroPaginas">
+                        Número de páginas
+                    </label>
+
+                    <input th:field="*{numeroPaginas}"
+                           type="number"
+                           id="numeroPaginas"
+                           min="1"
+                           class="block w-full px-4 py-3 mt-2 text-slate-700 bg-slate-50 border border-slate-200 rounded-lg focus:border-cyan-400 focus:ring-cyan-300 focus:ring-opacity-40 focus:outline-none focus:ring transition-colors"
+                           placeholder="Ej. 350">
+
+                    <p th:if="${#fields.hasErrors('numeroPaginas')}"
+                       th:errors="*{numeroPaginas}"
+                       class="mt-1.5 text-sm font-medium text-red-600"></p>
+                </div>
+
+            </div>
+
+            <!-- Botón de guardado -->
+            <div class="flex justify-end mt-8">
+                <button type="submit"
+                        class="px-8 py-3.5 text-sm font-bold tracking-wider text-blue-950 uppercase transition-all duration-300 transform bg-cyan-400 rounded-lg hover:bg-cyan-300 hover:shadow-[0_0_15px_rgba(34,211,238,0.4)] hover:-translate-y-1 focus:outline-none focus:ring-4 focus:ring-cyan-300">
+                    Guardar Libro
+                </button>
+            </div>
+
+        </form>
     </section>
 
 </main>
-
-<!-- Footer -->
-<div th:replace="fragments/footer :: footer_pa"></div>
 
 </body>
 </html>
