@@ -39,7 +39,18 @@ public class LibroController {
     }
 
     @PostMapping("/registrarLibro")
-    public String guardarLibro(Libro libro) {
+    public String guardarLibro(Libro libro, Model model) {
+        // Validación con expresiones regulares usando los 3 nuevos atributos: autor, isbn, anioPublicacion
+        boolean autorValido = libro.getAutor() != null && libro.getAutor().trim().matches("^[A-Za-zÁÉÍÓÚáéíóúñÑ\\s.'-]{2,100}$");
+        boolean isbnValido = libro.getIsbn() != null && libro.getIsbn().trim().matches("^(?:\\d{10}|\\d{13})$");
+        boolean anioValido = String.valueOf(libro.getAnioPublicacion()).matches("^(1[0-9]{3}|20[0-9]{2})$");
+
+        if (!autorValido || !isbnValido || !anioValido) {
+            model.addAttribute("libro", libro);
+            model.addAttribute("errorValidacion", "Revisa los campos: Autor, ISBN (10 o 13 dígitos) y Año de publicación.");
+            return "pages/libroForm";
+        }
+
         libroService.guardarLibro(libro);
         System.out.println("Libro guardado");
         return "redirect:/libros";
@@ -47,7 +58,8 @@ public class LibroController {
 
     @GetMapping("/actualizarLibro/{id}")
     public String actualizarLibro(@PathVariable Long id, Model model) {
-        Optional<Libro> libro = libroService.buscarLibroById(id);
+        Optional<Libro> libroOpt = libroService.buscarLibroById(id);
+        Libro libro = libroOpt.orElse(new Libro());
         model.addAttribute("libro", libro);
         return "pages/libroForm";
     }
@@ -58,4 +70,3 @@ public class LibroController {
         return "redirect:/libros";
     }
 }
-

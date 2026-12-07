@@ -25,6 +25,15 @@
                 Título
             </th>
             <th scope="col" class="px-6 py-3 bg-neutral-secondary-soft font-medium">
+                Autor
+            </th>
+            <th scope="col" class="px-6 py-3 font-medium">
+                ISBN
+            </th>
+            <th scope="col" class="px-6 py-3 bg-neutral-secondary-soft font-medium">
+                Año de publicación
+            </th>
+            <th scope="col" class="px-6 py-3 bg-neutral-secondary-soft font-medium">
                 Editorial
             </th>
             <th scope="col" class="px-6 py-3 font-medium">
@@ -40,20 +49,26 @@
         </thead>
         <tbody>
         <tr th:each="libro:${libros}" class="border-b border-default">
-            <td th:text="*{libro.titulo}" class="px-6 py-4">
-
+            <td th:text="${libro.titulo}" class="px-6 py-4">
+                titulo
             </td>
-            <td th:text="*{libro.editorial}" class="px-6 py-4 bg-neutral-secondary-soft">
+            <td th:text="${libro.autor}" class="px-6 py-4 bg-neutral-secondary-soft">
+                autor
+            </td>
+            <td th:text="${libro.isbn}" class="px-6 py-4">
+                isbn
+            </td>
+            <td th:text="${libro.anioPublicacion}" class="px-6 py-4 bg-neutral-secondary-soft">
+                anioPublicacion
+            </td>
+            <td th:text="${libro.editorial}" class="px-6 py-4 bg-neutral-secondary-soft">
                 editorial
             </td>
-            <td th:text="*{libro.genero}" class="px-6 py-4 bg-neutral-secondary-soft">
+            <td th:text="${libro.genero}" class="px-6 py-4 bg-neutral-secondary-soft">
                 genero
             </td>
-            <td th:text="*{libro.numeroPaginas}" class="px-6 py-4 bg-neutral-secondary-soft">
+            <td th:text="${libro.numeroPaginas}" class="px-6 py-4 bg-neutral-secondary-soft">
                 numero de paginas
-            </td>
-
-            <td class="px-6 py-4 bg-neutral-secondary-soft">
             </td>
             <td class="px-6 py-4 bg-neutral-secondary-soft flex gap-4">
                 <a th:href="@{/libros/actualizarLibro/{id}(id=${libro.id})}" class="underline text-blue-600 cursor-pointer">Actualizar</a>

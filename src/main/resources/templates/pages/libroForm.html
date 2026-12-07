@@ -21,6 +21,10 @@
             Registra un libro
         </h2>
 
+        <p th:if="${errorValidacion}"
+           th:text="${errorValidacion}"
+           class="mb-4 text-sm font-medium text-red-600"></p>
+
         <form th:action="@{/libros/registrarLibro}"
               th:object="${libro}"
               method="post">
@@ -38,11 +42,70 @@
                     <input th:field="*{titulo}"
                            type="text"
                            id="titulo"
+                           pattern=".{2,150}"
+                           title="Ingresa un título de entre 2 y 150 caracteres"
                            class="block w-full px-4 py-3 mt-2 text-slate-700 bg-slate-50 border border-slate-200 rounded-lg focus:border-cyan-400 focus:ring-cyan-300 focus:ring-opacity-40 focus:outline-none focus:ring transition-colors"
                            placeholder="Ej. El Señor de los Anillos">
 
                     <p th:if="${#fields.hasErrors('titulo')}"
                        th:errors="*{titulo}"
+                       class="mt-1.5 text-sm font-medium text-red-600"></p>
+                </div>
+
+                <!-- Autor -->
+                <div>
+                    <label class="text-sm font-semibold text-slate-700" for="autor">
+                        Autor
+                    </label>
+
+                    <input th:field="*{autor}"
+                           type="text"
+                           id="autor"
+                           pattern="[A-Za-zÁÉÍÓÚáéíóúñÑ\s.'-]{2,100}"
+                           title="Solo letras y espacios (2 a 100 caracteres)"
+                           class="block w-full px-4 py-3 mt-2 text-slate-700 bg-slate-50 border border-slate-200 rounded-lg focus:border-cyan-400 focus:ring-cyan-300 focus:ring-opacity-40 focus:outline-none focus:ring transition-colors"
+                           placeholder="Ej. J. R. R. Tolkien">
+
+                    <p th:if="${#fields.hasErrors('autor')}"
+                       th:errors="*{autor}"
+                       class="mt-1.5 text-sm font-medium text-red-600"></p>
+                </div>
+
+                <!-- ISBN -->
+                <div>
+                    <label class="text-sm font-semibold text-slate-700" for="isbn">
+                        ISBN
+                    </label>
+
+                    <input th:field="*{isbn}"
+                           type="text"
+                           id="isbn"
+                           pattern="(\d{10}|\d{13})"
+                           title="Ingresa un ISBN de 10 o 13 dígitos numéricos"
+                           class="block w-full px-4 py-3 mt-2 text-slate-700 bg-slate-50 border border-slate-200 rounded-lg focus:border-cyan-400 focus:ring-cyan-300 focus:ring-opacity-40 focus:outline-none focus:ring transition-colors"
+                           placeholder="Ej. 9788445077528">
+
+                    <p th:if="${#fields.hasErrors('isbn')}"
+                       th:errors="*{isbn}"
+                       class="mt-1.5 text-sm font-medium text-red-600"></p>
+                </div>
+
+                <!-- Año de publicación -->
+                <div>
+                    <label class="text-sm font-semibold text-slate-700" for="anioPublicacion">
+                        Año de publicación
+                    </label>
+
+                    <input th:field="*{anioPublicacion}"
+                           type="number"
+                           id="anioPublicacion"
+                           pattern="(1[0-9]{3}|20[0-9]{2})"
+                           title="Ingresa un año válido (entre 1000 y 2099)"
+                           class="block w-full px-4 py-3 mt-2 text-slate-700 bg-slate-50 border border-slate-200 rounded-lg focus:border-cyan-400 focus:ring-cyan-300 focus:ring-opacity-40 focus:outline-none focus:ring transition-colors"
+                           placeholder="Ej. 1954">
+
+                    <p th:if="${#fields.hasErrors('anioPublicacion')}"
+                       th:errors="*{anioPublicacion}"
                        class="mt-1.5 text-sm font-medium text-red-600"></p>
                 </div>
 
@@ -55,6 +118,8 @@
                     <input th:field="*{editorial}"
                            type="text"
                            id="editorial"
+                           pattern="[A-Za-zÁÉÍÓÚáéíóúñÑ0-9\s&.,'-]{2,100}"
+                           title="Ingresa una editorial válida (2 a 100 caracteres)"
                            class="block w-full px-4 py-3 mt-2 text-slate-700 bg-slate-50 border border-slate-200 rounded-lg focus:border-cyan-400 focus:ring-cyan-300 focus:ring-opacity-40 focus:outline-none focus:ring transition-colors"
                            placeholder="Ej. Minotauro">
 
@@ -72,6 +137,8 @@
                     <input th:field="*{genero}"
                            type="text"
                            id="genero"
+                           pattern="[A-Za-zÁÉÍÓÚáéíóúñÑ\s/-]{2,60}"
+                           title="Ingresa un género válido (2 a 60 caracteres)"
                            class="block w-full px-4 py-3 mt-2 text-slate-700 bg-slate-50 border border-slate-200 rounded-lg focus:border-cyan-400 focus:ring-cyan-300 focus:ring-opacity-40 focus:outline-none focus:ring transition-colors"
                            placeholder="Ej. Fantasía">
 

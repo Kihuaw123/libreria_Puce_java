@@ -19,6 +19,12 @@ public class Libro {
     @Column(unique = true)
     private String titulo;
 
+    private String autor;
+
+    private String isbn;
+
+    private int anioPublicacion;
+
     private String editorial;
 
     private String genero;

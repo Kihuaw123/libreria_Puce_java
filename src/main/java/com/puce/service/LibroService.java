@@ -27,7 +27,7 @@ public class LibroService {
     }
 
     public Optional<Libro> buscarLibroById(Long id) {
-        return null;
+        return libroRepository.findById(id);
     }
 
     // Eliminar libro por ID
