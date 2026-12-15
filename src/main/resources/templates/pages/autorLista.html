@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+    <title>Lista Autores</title>
+</head>
+<body>
+<!-- Reutilizar la nav -->
+<div th:replace="~{fragments/nav :: navbar}"></div>
+
+<!-- TABLA -->
+<div class="relative overflow-x-auto bg-neutral-primary shadow-xs rounded-base border border-default">
+
+    <!-- FORM PARA BUSCAR AUTOR POR NOMBRE -->
+    <form th:action="@{/autores}" method="get" class="mb-3">
+        <div class="input-group">
+            <input type="text"
+                   name="inputAutor"
+                   th:value="${inputAutor}"
+                   class="inputAutor"
+                   placeholder="Buscar autores">
+            <button class="btn btn-primary" type="submit">Buscar</button>
+        </div>
+    </form>
+
+    <table class="w-full text-sm text-left rtl:text-right text-body">
+        <thead class="text-sm text-body border-b border-default">
+        <tr>
+            <th scope="col" class="px-6 py-3 font-medium">
+                Nombre
+            </th>
+            <th scope="col" class="px-6 py-3 bg-neutral-secondary-soft font-medium">
+                Nacionalidad
+            </th>
+            <th scope="col" class="px-6 py-3 font-medium">
+                Código / ISBN
+            </th>
+            <th scope="col" class="px-6 py-3 bg-neutral-secondary-soft font-medium">
+                Edad
+            </th>
+            <th scope="col" class="px-6 py-3 bg-neutral-secondary-soft font-medium">
+                Género conocido
+            </th>
+            <th scope="col" class="px-6 py-3 font-medium">
+                Fecha de nacimiento
+            </th>
+            <th scope="col" class="px-6 py-3 font-medium">
+                Acciones
+            </th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="autor : ${autores}" class="border-b border-default">
+            <td th:text="${autor.nombre}" class="px-6 py-4">
+                nombre
+            </td>
+            <td th:text="${autor.nacionalidad}" class="px-6 py-4 bg-neutral-secondary-soft">
+                nacionalidad
+            </td>
+            <td th:text="${autor.isbn}" class="px-6 py-4">
+                isbn
+            </td>
+            <td th:text="${autor.edad}" class="px-6 py-4 bg-neutral-secondary-soft">
+                edad
+            </td>
+            <td th:text="${autor.generoConocido}" class="px-6 py-4 bg-neutral-secondary-soft">
+                generoConocido
+            </td>
+            <td th:text="${autor.fechaNacimiento}" class="px-6 py-4">
+                fechaNacimiento
+            </td>
+            <td class="px-6 py-4 bg-neutral-secondary-soft flex gap-4">
+                <a th:href="@{/autores/actualizarAutor/{id}(id=${autor.id})}"
+                   class="underline text-blue-600 cursor-pointer">
+                    Actualizar
+                </a>
+                <form th:action="@{/autores/eliminarAutor/{id}(id=${autor.id})}" method="get">
+                    <button type="submit" onclick="return confirm('¿Está seguro de eliminar el registro?')">
+                        Eliminar
+                    </button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <a th:href="@{/autores/formulario}" class="btn btn-guardar">Nuevo Autor</a>
+
+</div>
+
+</body>
+</html>

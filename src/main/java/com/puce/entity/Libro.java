@@ -5,6 +5,8 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.List;
+
 @Entity
 @Data
 @NoArgsConstructor
@@ -19,15 +21,28 @@ public class Libro {
     @Column(unique = true)
     private String titulo;
 
-    private String autor;
-
     private String isbn;
 
     private int anioPublicacion;
 
     private String editorial;
 
-    private String genero;
 
     private int numeroPaginas;
+
+    @ManyToOne
+    @JoinColumn(name = "id_autor")
+    private Autor autor;
+
+    @ManyToOne
+    @JoinColumn(name = "id_genero")
+    private Genero genero;
+
+    @OneToMany(mappedBy = "libro")
+    private List<Prestamo> prestamos;
+
+    /*@ManyToMany(mappedBy = "libros")
+    private List<Usuario> usuarios;*/
+
+
 }

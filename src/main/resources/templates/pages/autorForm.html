@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Registrar Autor</title>
+</head>
+
+<body class="bg-slate-50">
+
+<div th:replace="~{fragments/nav :: navbar}"></div>
+
+<main class="container px-6 py-16 mx-auto lg:py-24">
+
+    <section class="max-w-4xl p-8 mx-auto bg-white rounded-2xl shadow-xl border border-slate-100">
+
+        <h2 class="text-3xl font-extrabold text-blue-950 mb-6">
+            Registra un autor
+        </h2>
+
+        <p th:if="${errorValidacion}"
+           th:text="${errorValidacion}"
+           class="mb-4 text-sm font-medium text-red-600"></p>
+
+        <form th:action="@{/autores/registrarAutor}"
+              th:object="${autor}"
+              method="post">
+
+            <input type="hidden" th:field="*{id}">
+
+            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+
+                <!-- Nombre -->
+                <div>
+                    <label class="text-sm font-semibold text-slate-700" for="nombre">
+                        Nombre
+                    </label>
+                    <input th:field="*{nombre}"
+                           type="text"
+                           id="nombre"
+                           pattern=".{2,150}"
+                           title="Ingresa un nombre de entre 2 y 150 caracteres"
+                           class="block w-full px-4 py-3 mt-2 text-slate-700 bg-slate-50 border border-slate-200 rounded-lg focus:border-cyan-400 focus:ring-cyan-300 focus:ring-opacity-40 focus:outline-none focus:ring transition-colors"
+                           placeholder="Ej. Enner Valencia">
+                    <p th:if="${#fields.hasErrors('nombre')}"
+                       th:errors="*{nombre}"
+                       class="mt-1.5 text-sm font-medium text-red-600"></p>
+                </div>
+
+                <!-- Nacionalidad -->
+                <div>
+                    <label class="text-sm font-semibold text-slate-700" for="nacionalidad">
+                        Nacionalidad
+                    </label>
+                    <input th:field="*{nacionalidad}"
+                           type="text"
+                           id="nacionalidad"
+                           pattern="[A-Za-zÁÉÍÓÚáéíóúñÑ\s.'-]{2,100}"
+                           title="Solo letras y espacios (2 a 100 caracteres)"
+                           class="block w-full px-4 py-3 mt-2 text-slate-700 bg-slate-50 border border-slate-200 rounded-lg focus:border-cyan-400 focus:ring-cyan-300 focus:ring-opacity-40 focus:outline-none focus:ring transition-colors"
+                           placeholder="Ej. Ecuatoriana">
+                    <p th:if="${#fields.hasErrors('nacionalidad')}"
+                       th:errors="*{nacionalidad}"
+                       class="mt-1.5 text-sm font-medium text-red-600"></p>
+                </div>
+
+                <!-- Código de autor / ISBN -->
+                <div>
+                    <label class="text-sm font-semibold text-slate-700" for="isbn">
+                        Código de autor
+                    </label>
+                    <input th:field="*{isbn}"
+                           type="text"
+                           id="isbn"
+                           pattern="(\d{10}|\d{13})"
+                           title="Ingresa un código de 10 o 13 dígitos numéricos"
+                           class="block w-full px-4 py-3 mt-2 text-slate-700 bg-slate-50 border border-slate-200 rounded-lg focus:border-cyan-400 focus:ring-cyan-300 focus:ring-opacity-40 focus:outline-none focus:ring transition-colors"
+                           placeholder="Ej. 9788445077528">
+                    <p th:if="${#fields.hasErrors('isbn')}"
+                       th:errors="*{isbn}"
+                       class="mt-1.5 text-sm font-medium text-red-600"></p>
+                </div>
+
+                <!-- Edad -->
+                <div>
+                    <label class="text-sm font-semibold text-slate-700" for="edad">
+                        Edad
+                    </label>
+                    <input th:field="*{edad}"
+                           type="number"
+                           id="edad"
+                           min="18"
+                           max="100"
+                           title="Ingresa una edad válida (entre 18 y 100)"
+                           class="block w-full px-4 py-3 mt-2 text-slate-700 bg-slate-50 border border-slate-200 rounded-lg focus:border-cyan-400 focus:ring-cyan-300 focus:ring-opacity-40 focus:outline-none focus:ring transition-colors"
+                           placeholder="Ej. 28">
+                    <p th:if="${#fields.hasErrors('edad')}"
+                       th:errors="*{edad}"
+                       class="mt-1.5 text-sm font-medium text-red-600"></p>
+                </div>
+
+                <!-- Género conocido -->
+                <div>
+                    <label class="text-sm font-semibold text-slate-700" for="generoConocido">
+                        Género conocido
+                    </label>
+                    <input th:field="*{generoConocido}"
+                           type="text"
+                           id="generoConocido"
+                           pattern="[A-Za-zÁÉÍÓÚáéíóúñÑ0-9\s&.,'-]{2,100}"
+                           title="Ingresa un género válido (2 a 100 caracteres)"
+                           class="block w-full px-4 py-3 mt-2 text-slate-700 bg-slate-50 border border-slate-200 rounded-lg focus:border-cyan-400 focus:ring-cyan-300 focus:ring-opacity-40 focus:outline-none focus:ring transition-colors"
+                           placeholder="Ej. Fantasía">
+                    <p th:if="${#fields.hasErrors('generoConocido')}"
+                       th:errors="*{generoConocido}"
+                       class="mt-1.5 text-sm font-medium text-red-600"></p>
+                </div>
+
+                <!-- Fecha de nacimiento -->
+                <div>
+                    <label class="text-sm font-semibold text-slate-700" for="fechaNacimiento">
+                        Fecha de nacimiento
+                    </label>
+                    <input th:field="*{fechaNacimiento}"
+                           type="text"
+                           id="fechaNacimiento"
+                           pattern="[A-Za-zÁÉÍÓÚáéíóúñÑ\s/-]{2,60}"
+                           title="Ingresa una fecha válida (2 a 60 caracteres)"
+                           class="block w-full px-4 py-3 mt-2 text-slate-700 bg-slate-50 border border-slate-200 rounded-lg focus:border-cyan-400 focus:ring-cyan-300 focus:ring-opacity-40 focus:outline-none focus:ring transition-colors"
+                           placeholder="Ej. 12 de Junio de 1990">
+                    <p th:if="${#fields.hasErrors('fechaNacimiento')}"
+                       th:errors="*{fechaNacimiento}"
+                       class="mt-1.5 text-sm font-medium text-red-600"></p>
+                </div>
+
+            </div>
+
+            <!-- Botón de guardado -->
+            <div class="flex justify-end mt-8">
+                <button type="submit"
+                        class="px-8 py-3.5 text-sm font-bold tracking-wider text-blue-950 uppercase transition-all duration-300 transform bg-cyan-400 rounded-lg hover:bg-cyan-300 hover:shadow-[0_0_15px_rgba(34,211,238,0.4)] hover:-translate-y-1 focus:outline-none focus:ring-4 focus:ring-cyan-300">
+                    Guardar Autor
+                </button>
+            </div>
+
+        </form>
+    </section>
+
+</main>
+
+</body>
+</html>
